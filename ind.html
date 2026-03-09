@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChronoElite Luxury</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#0c0c0f;color:white;overflow-x:hidden;}
+
+.navbar{
+position:fixed;
+width:100%;
+top:0;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 80px;
+background:rgba(0,0,0,0.6);
+backdrop-filter:blur(10px);
+z-index:1000;
+}
+
+.logo{
+font-family:'Playfair Display',serif;
+font-size:26px;
+letter-spacing:2px;
+}
+
+.nav-links span{
+margin-left:30px;
+cursor:pointer;
+position:relative;
+}
+
+.nav-links span:hover{color:gold;}
+
+.section{
+min-height:100vh;
+padding:120px 80px;
+display:none;
+animation:fade 0.6s ease;
+}
+
+.active{display:block;}
+
+.hero{
+background:url('https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+flex-direction:column;
+}
+
+.hero h1{
+font-size:60px;
+font-family:'Playfair Display',serif;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:40px;
+margin-top:50px;
+}
+
+.card{
+background:#111;
+border-radius:15px;
+overflow:hidden;
+transition:0.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 15px 30px rgba(255,215,0,0.2);
+}
+
+.card img{
+width:100%;
+height:300px;
+object-fit:cover;
+}
+
+.card-content{
+padding:20px;
+text-align:center;
+}
+
+.price{color:gold;margin:10px 0;}
+
+.btn{
+padding:8px 20px;
+border:none;
+background:gold;
+color:black;
+cursor:pointer;
+border-radius:25px;
+margin-top:10px;
+}
+
+/* MODAL */
+.modal{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,0.8);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:2000;
+}
+
+.modal-content{
+background:#1a1a1a;
+padding:40px;
+width:350px;
+border-radius:15px;
+text-align:center;
+animation:pop 0.4s ease;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes pop{
+from{transform:scale(0.7);}
+to{transform:scale(1);}
+}
+
+@media(max-width:768px){
+.navbar{padding:20px;}
+.section{padding:120px 20px;}
+.hero h1{font-size:35px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+<div class="logo">ChronoElite</div>
+<div class="nav-links">
+<span onclick="showPage('home')">Home</span>
+<span onclick="showPage('collection')">Collection</span>
+<span onclick="showPage('about')">About</span>
+<span onclick="showPage('contact')">Contact</span>
+</div>
+</div>
+
+<!-- HOME -->
+<section class="section active hero" id="home">
+<h1>Luxury Redefined</h1>
+<p>Timeless Craftsmanship</p>
+<button class="btn" onclick="showPage('collection')">Explore Collection</button>
+</section>
+
+<!-- COLLECTION -->
+<section class="section" id="collection">
+<h2>Our Premium Collection</h2>
+<div class="products" id="products"></div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+<h2>About ChronoElite</h2>
+<p style="margin-top:20px;max-width:600px;">
+ChronoElite is a premium luxury watch brand delivering timeless elegance and elite craftsmanship for modern leaders.
+</p>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+<h2>Contact Us</h2>
+<p style="margin-top:20px;">Email: zayankhan14555@gmail.com</p>
+<p>Phone: +92 3112826979</p>
+</section>
+
+<!-- PRODUCT MODAL -->
+<div class="modal" id="productModal">
+<div class="modal-content">
+<h3 id="modalTitle"></h3>
+<p id="modalPrice" style="color:gold;margin:15px 0;"></p>
+<p>Premium Swiss movement. Sapphire crystal glass. 5 Year warranty.</p>
+<button class="btn" onclick="closeModal()">Close</button>
+</div>
+</div>
+
+<script>
+const products=[
+{id:1,name:"Royal Gold Chronograph",price:85000,img:"https://images.unsplash.com/photo-1518546305927-5a555bb7020d?auto=format&fit=crop&w=800&q=80"},
+{id:2,name:"Midnight Black Automatic",price:72000,img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80"},
+{id:3,name:"Silver Elite Classic",price:65000,img:"https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&w=800&q=80"},
+{id:4,name:"Diamond Prestige Edition",price:120000,img:"https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=800&q=80"},
+{id:5,name:"Ocean Blue Master",price:78000,img:"https://images.unsplash.com/photo-1490367532201-b9bc1dc483f6?auto=format&fit=crop&w=800&q=80"},
+{id:6,name:"Luxury Leather Prime",price:55000,img:"https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=800&q=80"},
+{id:7,name:"Steel Pro X",price:60000,img:"https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?auto=format&fit=crop&w=800&q=80"},
+{id:8,name:"Heritage Roman Dial",price:69000,img:"https://images.unsplash.com/photo-1470309864661-68328b2cd0a5?auto=format&fit=crop&w=800&q=80"},
+{id:9,name:"Carbon Fiber Edition",price:95000,img:"https://images.unsplash.com/photo-1526045612212-70caf35c14df?auto=format&fit=crop&w=800&q=80"},
+{id:10,name:"Executive Gold Slim",price:88000,img:"https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=800&q=80"}
+];
+
+const container=document.getElementById("products");
+
+products.forEach(p=>{
+container.innerHTML+=`
+<div class="card">
+<img src="${p.img}">
+<div class="card-content">
+<h3>${p.name}</h3>
+<div class="price">PKR ${p.price}</div>
+<button class="btn" onclick="openModal('${p.name}',${p.price})">ADD TO CART</button>
+</div>
+</div>`;
+});
+
+function showPage(id){
+document.querySelectorAll(".section").forEach(sec=>sec.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+window.scrollTo(0,0);
+}
+
+function openModal(name,price){
+document.getElementById("modalTitle").innerText=name;
+document.getElementById("modalPrice").innerText="PKR"+price;
+document.getElementById("productModal").style.display="flex";
+}
+
+function closeModal(){
+document.getElementById("productModal").style.display="none";
+}
+</script>
+
+</body>
+</html>
